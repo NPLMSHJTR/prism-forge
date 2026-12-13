@@ -37,7 +37,7 @@ for (const nm of [420, 550, 670]) {
   const dx = Math.cos(rayAngle);
   const dy = Math.sin(rayAngle);
   const { segments } = traceRay(
-    { ox: 400 - dx * 260, oy: 340 - dy * 260, dx, dy, wavelengthNm: nm, energy: 1 },
+    { ox: 340 - dx * 160, oy: 305 - dy * 160, dx, dy, wavelengthNm: nm, energy: 1 },
     [prismEl],
     { maxDepth: 6, minEnergy: 0.2 },
   );
