@@ -41,7 +41,7 @@ for (const nm of [420, 550, 670]) {
     [prismEl],
     { maxDepth: 6, minEnergy: 0.2 },
   );
-  const exit = segments.find((s) => s.x2 > 800 && s.energy > 0.6);
+  const exit = segments.filter((s) => Math.hypot(s.x2 - s.x1, s.y2 - s.y1) > 1000 && s.x2 > 450).sort((a, b) => b.energy - a.energy)[0];
   const edx = exit.x2 - exit.x1;
   const edy = exit.y2 - exit.y1;
   const elen = Math.hypot(edx, edy);
