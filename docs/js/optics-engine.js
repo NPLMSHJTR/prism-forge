@@ -725,8 +725,8 @@ export function traceRay(ray, elements, options = {}) {
       const ry = cur.dy - 2 * dot * fny;
       const refl = hit.element.reflectivity ?? 0.985;
       stack.push({
-        ox: hx + fnx * 1e-3,
-        oy: hy + fny * 1e-3,
+        ox: hx + rx * 1e-4,
+        oy: hy + ry * 1e-4,
         dx: rx,
         dy: ry,
         wavelengthNm: cur.wavelengthNm,
