@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>prism-forge — 实时物理光谱光学与 HDR 焦散实验室</title>
+  <meta name="description" content="实时 380–700nm 物理光谱光线追踪与 HDR 焦散光学实验台：真实 Cauchy 色散、Snell 折射、Fresnel 能量守恒、全内反射与引力透镜。" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="studio">
+    <header class="topbar">
+      <div class="brand">
+        <span class="spectrum-bar"></span>
+        <span>PRISM FORGE</span>
+        <span class="brand-sub">实时光谱光学与 HDR 焦散实验室</span>
+      </div>
+
+      <div class="telemetry">
+        <span class="tele-chip">累计光线 <strong id="tele-rays">0</strong></span>
+        <span class="tele-chip">全内反射 <strong id="tele-tir">0</strong></span>
+        <span class="tele-chip ok">Fresnel 守恒误差 <strong id="tele-energy">0.00e+0</strong></span>
+      </div>
+
+      <div class="top-actions">
+        <button class="btn" id="toggle-pause-btn" type="button">⏸ 暂停累积</button>
+        <button class="btn" id="reset-scene-btn" type="button">↺ 重置</button>
+        <button class="btn btn-accent" id="export-png-btn" type="button">📷 导出 HDR 图</button>
+        <a class="btn" href="https://github.com/NPLMSHJTR/prism-forge" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </header>
+
+    <nav class="preset-bar" id="preset-bar" aria-label="光学实验预设"></nav>
+
+    <main class="workspace">
+      <aside class="dock" aria-label="添加光学元件">
+        <div class="dock-label">光学元件</div>
+        <button class="tool-btn" data-add="prism" title="添加 60° 玻璃棱镜"><span class="ico">△</span><span>棱镜</span></button>
+        <button class="tool-btn" data-add="lens" title="添加双凸透镜"><span class="ico">⬭</span><span>透镜</span></button>
+        <button class="tool-btn" data-add="circle_glass" title="添加折射玻璃球"><span class="ico">○</span><span>玻璃球</span></button>
+        <button class="tool-btn" data-add="mirror" title="添加平面反射镜"><span class="ico">│</span><span>平面镜</span></button>
+        <button class="tool-btn" data-add="parabolic_mirror" title="添加精确抛物面镜"><span class="ico">☽</span><span>抛物镜</span></button>
+        <button class="tool-btn" data-add="splitter" title="添加 50/50 分束镜"><span class="ico">◈</span><span>分束镜</span></button>
+        <button class="tool-btn" data-add="grin_lens" title="添加史瓦西引力透镜"><span class="ico">◉</span><span>引力镜</span></button>
+        <button class="tool-btn" data-add="blocker" title="添加遮光挡板"><span class="ico">▬</span><span>挡板</span></button>
+        <div class="dock-label">光源</div>
+        <button class="tool-btn" data-add="beam" title="添加平行白光束"><span class="ico">☀</span><span>白光束</span></button>
+        <button class="tool-btn" data-add="point" title="添加点光源"><span class="ico">✦</span><span>点光源</span></button>
+      </aside>
+
+      <section class="stage-wrap">
+        <div class="bench-frame" id="bench-frame">
+          <canvas id="hdr-canvas"></canvas>
+          <canvas id="overlay-canvas"></canvas>
+
+          <div class="scene-caption">
+            <h2 id="scene-title">牛顿金刚石分光</h2>
+            <div class="formula" id="scene-formula"></div>
+            <p id="scene-desc"></p>
+          </div>
+
+          <div class="stage-hint">拖拽移动元件 · 拖动青色手柄或滚轮旋转 · Delete 删除</div>
+        </div>
+      </section>
+
+      <aside class="inspector">
+        <div class="insp-card">
+          <h3>
+            <span>选中元件参数</span>
+            <button class="btn btn-danger" id="delete-el-btn" type="button" style="padding:2px 8px;font-size:11px;display:none;">删除</button>
+          </h3>
+          <div id="element-props">
+            <div style="font-size:12px;color:var(--muted);">点击画布上的任意棱镜、透镜、镜面或光源以实时调节折射材质与几何参数。</div>
+          </div>
+        </div>
+
+        <div class="insp-card">
+          <h3><span>暗室 HDR 渲染设置</span></h3>
+          <div class="field">
+            <div class="field-head"><span>ACES 曝光度</span><span id="val-exposure">1.50</span></div>
+            <input type="range" id="ctrl-exposure" min="0.4" max="3.2" step="0.05" value="1.5" />
+          </div>
+          <div class="field">
+            <div class="field-head"><span>最大折反射深度</span><span id="val-depth">14</span></div>
+            <input type="range" id="ctrl-depth" min="3" max="20" step="1" value="14" />
+          </div>
+          <div class="field" style="display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-size:12px;color:var(--muted);">光学平台网格点</span>
+            <input type="checkbox" id="ctrl-grid" checked style="accent-color:var(--cyan);" />
+          </div>
+        </div>
+
+        <div class="insp-card">
+          <h3><span>场景元件列表</span></h3>
+          <div class="element-list" id="element-list"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
